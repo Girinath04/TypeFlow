@@ -1,0 +1,327 @@
+
+/* Global settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #17191f;
+    --card: #242730;
+    --accent: #eac354;
+    --text: #d5d7df;
+    --muted: #9397a3;
+    --border: #363a44;
+    --green: #7ec99a;
+    --red: #ec8181;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* Main container */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 24px;
+}
+
+
+/* Header */
+
+header {
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: var(--accent);
+    font-size: 38px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+
+/* Test controls */
+
+.test-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.timer {
+    font-size: 32px;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+
+/* Buttons */
+
+button {
+    background-color: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background-color: #f5d77e;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* Paragraph */
+
+#paragraph {
+    background-color: #20232b;
+    padding: 24px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+
+/* Typing input */
+
+#typingInput {
+    width: 100%;
+    height: 130px;
+    margin-top: 18px;
+    padding: 18px;
+    background-color: #1b1e25;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 18px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#typingInput:focus {
+    border-color: var(--accent);
+}
+
+#typingInput:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#typingInput::placeholder {
+    color: var(--muted);
+}
+
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background-color: var(--card);
+    padding: 22px 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--border);
+    transform: translateY(-3px);
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.correct h2 {
+    color: var(--green);
+}
+
+.incorrect h2 {
+    color: var(--red);
+}
+
+
+/* Typing history */
+
+.history {
+    margin-top: 45px;
+}
+
+.history h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    white-space: nowrap;
+}
+
+thead {
+    background-color: var(--card);
+    color: var(--muted);
+}
+
+th {
+    padding: 18px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+td {
+    padding: 16px 12px;
+    font-size: 15px;
+    border-top: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background-color: var(--card);
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 45px;
+    padding: 20px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 24px 16px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #paragraph {
+        font-size: 16px;
+        padding: 16px;
+    }
+
+    #typingInput {
+        font-size: 16px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .stat-card h2 {/* Duration selector */
+
+                   .duration-selector {
+                       display: flex;
+                       align-items: center;
+                       gap: 8px;
+                       background-color: var(--card);
+                       padding: 6px;
+                       border-radius: 10px;
+                   }
+
+                   .duration-btn {
+                       background-color: transparent;
+                       color: var(--muted);
+                       padding: 10px 18px;
+                       font-family: monospace;
+                       font-size: 16px;
+                       border-radius: 6px;
+                   }
+
+                   .duration-btn:hover {
+                       background-color: var(--border);
+                       color: var(--text);
+                       transform: none;
+                   }
+
+                   .duration-btn.active {
+                       background-color: var(--accent);
+                       color: var(--background);
+                   }
+
+                   @media (max-width: 600px) {
+
+                       .test-controls {
+                           flex-wrap: wrap;
+                           gap: 15px;
+                       }
+
+                       .duration-selector {
+                           order: -1;
+                           width: 100%;
+                           justify-content: center;
+                       }
+                   }
+        font-size: 24px;
+    }
+
+}
