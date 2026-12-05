@@ -159,6 +159,12 @@ async function submitResult() {
         )
     };
 
+    // Prevent saving empty typing results
+    if (result.totalWords <= 0) {
+        console.log("Empty typing result. Not saved.");
+        return;
+    }
+
     const response = await fetch("/api/results", {
 
         method: "POST",
@@ -171,6 +177,7 @@ async function submitResult() {
     });
 
     const message = await response.text();
+
     if (response.ok) {
         loadResults();
     }

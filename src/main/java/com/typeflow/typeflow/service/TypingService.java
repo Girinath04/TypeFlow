@@ -16,6 +16,9 @@ public class TypingService {
     }
 
     public TypingResult saveResult(TypingResult result) {
+        if (result.totalWords <= 0) {
+            throw new IllegalArgumentException("Empty typing result");
+        }
         result.id = null;
         return typingRepository.save(result);
     }
@@ -56,7 +59,7 @@ public class TypingService {
         return paragraph.toString().trim();
     }
 
-    public List<TypingResult> getAllResults() {
-        return typingRepository.findAll();
+    public List<TypingResult> getAllResults(Long userId) {
+        return typingRepository.findByUserId(userId);
     }
 }
